@@ -1,0 +1,13 @@
+---
+title: "Getting Started with SpecWiz"
+output: html_document
+vignette: >
+  %\VignetteIndexEntry{Getting Started with SpecWiz}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r eval=FALSE}
+library(SpecWiz)
+data_review()
+```

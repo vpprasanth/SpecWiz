@@ -1,0 +1,77 @@
+# Install fs if you don't have it yet
+# if (!requireNamespace("fs", quietly = TRUE)) install.packages("fs")
+
+# Print the folder tree
+fs::dir_tree("C:/Prasanth/myPrograms/R Programs/2026/SpecWiz")
+
+# Development
+setwd("C:/Prasanth/myPrograms/R Programs/2026/SpecWiz")
+devtools::load_all()
+
+# Test
+data_review()
+
+# Generate documentation
+devtools::document()
+
+# Install package locally
+devtools::install(
+  upgrade = FALSE,
+  dependencies = FALSE
+)
+
+# Optional package check
+devtools::check()
+
+# Fresh-session test: Restart R:
+library(SpecWiz)
+options(shiny.fullstacktrace = TRUE)
+data_review()
+
+# Renders the vignettes to a local doc/ website for immediate visual preview
+pkgdown::build_articles()
+devtools::build()
+
+# Optionally test in a clean session:
+install.packages(
+  "DataSpecsReviewer_1.0.0.tar.gz",
+  repos = NULL,
+  type = "source"
+)
+
+library(SpecWiz)
+spec_wiz() # or
+data_review() # or
+dsr() # or
+DSR()
+
+
+# Before release
+# git init
+# git add .
+# git commit -m "Release v1.0.0"
+# git tag v1.0.0
+
+# Search the keyword, "setNames":
+grep(
+  "setNames",
+  unlist(
+    lapply(
+      list.files("R", full.names = TRUE),
+      readLines
+    )
+  ),
+  value = TRUE
+)
+
+#------------------
+# search the file itself for the keyword, "readxlsb"
+rfiles <- list.files("R", full.names = TRUE)
+
+for (f in rfiles) {
+  txt <- readLines(f, warn = FALSE)
+
+  if (any(grepl("readxlsb", txt, fixed = TRUE))) {
+    cat("FOUND IN:", f, "\n")
+  }
+}
