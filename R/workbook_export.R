@@ -40,7 +40,7 @@ write_simple_sheet <- function(wb, sheet, title, dat, header_style, body_style, 
 
 #' Write Specification Workbook
 #'
-#' Generates the Excel workbook produced by Data Specs Reviewer.
+#' Generates the Excel workbook produced by SpecWiz.
 #'
 #' The workbook may contain:
 #' \itemize{
@@ -133,7 +133,7 @@ write_specs_workbook <- function(specs, file, lib_name = "MYDATA", quality_flags
   link_style <- openxlsx::createStyle(fontSize = 9, fontName = "Times New Roman", fontColour = "#0563C1", textDecoration = "underline")
 
   openxlsx::addWorksheet(wb, "Index")
-  openxlsx::writeData(wb, "Index", "Data Specs Reviewer - Workbook Index", startRow = 1, startCol = 1)
+  openxlsx::writeData(wb, "Index", "SpecWiz - Workbook Index", startRow = 1, startCol = 1)
   openxlsx::addStyle(wb, "Index", title_style, rows = 1, cols = 1, stack = TRUE)
   index_rows <- list()
   add_index_row <- function(sheet_name, description) {

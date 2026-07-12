@@ -21,7 +21,7 @@ write_specs_workbook(specs, file, lib_name = "MYDATA", quality_flags = NULL)
 Invisibly returns the workbook path.
 }
 \description{
-Generates the Excel workbook produced by Data Specs Reviewer.
+Generates the Excel workbook produced by SpecWiz.
 }
 \details{
 The workbook may contain:

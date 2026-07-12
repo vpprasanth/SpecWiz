@@ -32,8 +32,7 @@ A list containing:
 }
 }
 \description{
-Generates dataset-level and variable-level metadata used by
-Data Specs Reviewer.
+Generates dataset-level and variable-level metadata used by SpecWiz.
 }
 \details{
 Extracts information such as variable names, labels,

@@ -73,8 +73,7 @@ Range: ", signif(min(vals), 6), " - ", signif(max(vals), 6)))
 
 #' Build Dataset Specifications
 #'
-#' Generates dataset-level and variable-level metadata used by
-#' Data Specs Reviewer.
+#' Generates dataset-level and variable-level metadata used by SpecWiz.
 #'
 #' Extracts information such as variable names, labels,
 #' lengths, formats, missingness statistics, cardinality,
