@@ -1,5 +1,5 @@
 ui <- bslib::page_navbar(
-  title = "SpecWiz",
+  title = "Spec Wiz",
   theme = bslib::bs_theme(version = 5, bootswatch = "flatly"),
   sidebar = bslib::sidebar(
     width = 260,
@@ -83,7 +83,7 @@ ui <- bslib::page_navbar(
     shiny::fileInput("files", "Upload SAS7BDAT or Excel files", multiple = TRUE, accept = c(".sas7bdat", ".xls", ".xlsx", ".xlsm", ".xlsb", ".csv")),
     shiny::checkboxInput("all_sheets", "Read all Excel sheets", TRUE),
     shiny::uiOutput("dataset_picker"),
-    shiny::numericInput("cat_threshold", "Categorical level threshold", value = 10, min = 0, step = 1),
+    shiny::numericInput("cat_threshold", "Low-cardinality threshold", value = 10, min = 0, step = 1),
     shiny::numericInput("high_missing_cutoff", "High missingness flag (%)", value = 20, min = 0, max = 100, step = 5),
     shiny::numericInput("high_cardinality_cutoff", "High-cardinality threshold", value = 50, min = 1, step = 5),
     shiny::textInput("index_vars", "Subject/Index variable(s)", placeholder = "e.g., USUBJID|SUBJID|SubjectID"),
@@ -96,7 +96,7 @@ ui <- bslib::page_navbar(
     shiny::tags$div(
       style = "font-size:11px; line-height:1.25; color:#555;",
       
-      shiny::strong("SpecWiz"),
+      shiny::strong("Spec Wiz"),
       shiny::tags$br(),
       
       "Prasanth V.P.",
@@ -113,18 +113,47 @@ ui <- bslib::page_navbar(
   bslib::nav_panel("Library Summary", bslib::layout_columns(bslib::card(bslib::card_header("Datasets in uploaded library"), DT::DTOutput("lib_summary")), bslib::card(bslib::card_header("Variables present in multiple datasets"), DT::DTOutput("var_summary")), col_widths = c(12, 12))),
   bslib::nav_panel("Dataset Specs", bslib::card(bslib::card_header(shiny::textOutput("spec_title")), DT::DTOutput("dataset_specs"))),
   bslib::nav_panel("Data Quality Flags", bslib::layout_columns(bslib::card(bslib::card_header("Flag summary"), DT::DTOutput("quality_summary")), bslib::card(bslib::card_header("Detailed flags"), DT::DTOutput("quality_flags")), col_widths = c(12, 12))),
+  bslib::nav_panel(
+
+    "Variable Classification",
+
+    bslib::layout_columns(
+
+      bslib::card(
+        bslib::card_header(
+          "Classification Summary"
+        ),
+        DT::DTOutput(
+          "classification_summary"
+        )
+      ),
+
+      bslib::card(
+        bslib::card_header(
+          "Variable Inventory"
+        ),
+        DT::DTOutput(
+          "variable_classification"
+        )
+      ),
+
+      col_widths = c(12, 12)
+
+    )
+
+  ),
   bslib::nav_panel("Missingness Review", bslib::layout_columns(bslib::card(bslib::card_header("Missingness by variable"), shiny::plotOutput("missing_plot", height = 420)), bslib::card(bslib::card_header("Missingness table"), DT::DTOutput("missing_table")), col_widths = c(7, 5))),
   bslib::nav_panel("Numeric Review", bslib::layout_columns(bslib::card(bslib::card_header("Numeric summary and outlier flags"), DT::DTOutput("numeric_table")), bslib::card(bslib::card_header("Distribution plot"), shiny::uiOutput("numeric_var_ui"), shiny::plotOutput("numeric_plot", height = 380)), col_widths = c(7, 5))),
   bslib::nav_panel("Categorical Review", bslib::card(bslib::card_header("Frequency review"), shiny::uiOutput("cat_var_ui"), shiny::plotOutput("cat_plot", height = 420), DT::DTOutput("cat_table"))),
   bslib::nav_panel("Raw Data", bslib::card(bslib::card_header("Preview selected dataset"), DT::DTOutput("raw_data"))),
-  # bslib::nav_panel("Help", bslib::card(bslib::card_header("SpecWiz: Features & Functionality"), shiny::tags$ul(shiny::tags$li("Generate dataset specification workbooks from SAS, Excel, XLSB, and CSV files."), shiny::tags$li("Automatically detect comma-, semicolon-, and tab-delimited files."), shiny::tags$li("Review variable metadata including labels, types, lengths, formats, and values."), shiny::tags$li("Create specification sheets with workbook navigation and hyperlinks."), shiny::tags$li("Identify data quality issues such as missing values, duplicate IDs, sentinel values, and potential outliers."), shiny::tags$li("Summarize variables shared across multiple datasets."), shiny::tags$li("Assess subject/index uniqueness and duplicate records."), shiny::tags$li("Review numeric and categorical variable distributions."), shiny::tags$li("Explore uploaded datasets interactively."), shiny::tags$li("Export study documentation in Excel format.")), shiny::tags$hr(), shiny::tags$p(shiny::tags$b("Credits")), shiny::tags$p("Original SAS macro programmer: Meyers, Jeffrey."), shiny::tags$p("Shiny app author: Prasanth V.P; email: ", shiny::tags$a(href = "mailto:prasanth.stat@gmail.com", "prasanth.stat@gmail.com"))))
+  # bslib::nav_panel("Help", bslib::card(bslib::card_header("Spec Wiz: Features & Functionality"), shiny::tags$ul(shiny::tags$li("Generate dataset specification workbooks from SAS, Excel, XLSB, and CSV files."), shiny::tags$li("Automatically detect comma-, semicolon-, and tab-delimited files."), shiny::tags$li("Review variable metadata including labels, types, lengths, formats, and values."), shiny::tags$li("Create specification sheets with workbook navigation and hyperlinks."), shiny::tags$li("Identify data quality issues such as missing values, duplicate IDs, sentinel values, and potential outliers."), shiny::tags$li("Summarize variables shared across multiple datasets."), shiny::tags$li("Assess subject/index uniqueness and duplicate records."), shiny::tags$li("Review numeric and categorical variable distributions."), shiny::tags$li("Explore uploaded datasets interactively."), shiny::tags$li("Export study documentation in Excel format.")), shiny::tags$hr(), shiny::tags$p(shiny::tags$b("Credits")), shiny::tags$p("Original SAS macro programmer: Meyers, Jeffrey."), shiny::tags$p("Shiny app author: Prasanth V.P; email: ", shiny::tags$a(href = "mailto:prasanth.stat@gmail.com", "prasanth.stat@gmail.com"))))
   # bslib::nav_panel(
   #   "Help",
   #   
   #   bslib::layout_columns(
   #     
   #     bslib::card(
-  #       bslib::card_header("SpecWiz: Features & Functionality"),
+  #       bslib::card_header("Spec Wiz: Features & Functionality"),
   #       
   #       shiny::tags$ul(
   #         shiny::tags$li("Generate dataset specification workbooks from SAS, Excel, XLSB, and CSV files."),
@@ -325,10 +354,10 @@ ui <- bslib::page_navbar(
         "Overview",
         
         bslib::card(
-          bslib::card_header("SpecWiz: Features & Functionality"),
+          bslib::card_header("Spec Wiz: Features & Functionality"),
           
           shiny::p(
-            "SpecWiz helps users review dataset structure, variable-level metadata, data completeness, and potential data quality issues before analysis."
+            "Spec Wiz helps users review dataset structure, variable-level metadata, data completeness, and potential data quality issues before analysis."
           ),
           
           shiny::tags$ul(
@@ -639,7 +668,7 @@ Potential outlier = 590"
           shiny::h4("Acknowledgement"),
           
           shiny::p(
-            "SpecWiz was inspired by the SAS-based data specification review approach developed by Jeffrey Meyers."
+            "Spec Wiz was inspired by the SAS-based data specification review approach developed by Jeffrey Meyers."
           ),
           
           shiny::p(

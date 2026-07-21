@@ -74,7 +74,7 @@ server <- function(input, output, session) {
     idx[nzchar(idx)]
     
   })
-
+  
   specs <- shiny::reactive(build_specs(uploaded_data(), cat_threshold = input$cat_threshold, index_vars = get_index_vars(), order = input$order))
   quality_flags <- shiny::reactive(build_quality_flags(uploaded_data(), index_vars = get_index_vars(), high_missing_cutoff = input$high_missing_cutoff, high_cardinality_cutoff = input$high_cardinality_cutoff))
 
@@ -85,6 +85,80 @@ server <- function(input, output, session) {
 
   selected_df <- shiny::reactive({ shiny::req(uploaded_data(), input$selected_dataset); uploaded_data()[[input$selected_dataset]] })
 
+  variable_inventory <- shiny::reactive({
+    
+    shiny::req(selected_df())
+    
+    df <- selected_df()
+    
+    idx_vars <- toupper(get_index_vars())
+    
+    tibble::tibble(
+      
+      variable = names(df),
+      
+      distinct_n = vapply(
+        df,
+        function(x) dplyr::n_distinct(x, na.rm = FALSE),
+        numeric(1)
+      ),
+      
+      missing_n = vapply(
+        df,
+        function(x) sum(is.na(x)),
+        numeric(1)
+      ),
+      
+      missing_pct = vapply(
+        df,
+        function(x) round(100 * mean(is.na(x)), 1),
+        numeric(1)
+      ),
+      
+      type = vapply(
+        df,
+        function(x) {
+          
+          if (inherits(x, "Date"))
+            return("Date")
+          
+          if (inherits(x, "POSIXct") ||
+              inherits(x, "POSIXt"))
+            return("Datetime")
+          
+          class(x)[1]
+          
+        },
+        character(1)
+      )
+      
+    ) |>
+      
+      dplyr::mutate(
+        
+        category = dplyr::case_when(
+          
+          toupper(variable) %in% idx_vars
+          ~ "Index Variable",
+          
+          type %in% c("Date", "Datetime")
+          ~ "Date Variable",
+          
+          distinct_n <= input$cat_threshold
+          ~ "Low Cardinality",
+          
+          distinct_n <= input$high_cardinality_cutoff
+          ~ "Moderate Cardinality",
+          
+          TRUE
+          ~ "High Cardinality"
+          
+        )
+        
+      )
+    
+  })
+  
   # output$lib_summary <- DT::renderDT({ shiny::req(specs()); DT::datatable(safe_dt_df(specs()$lib_summary), options = list(pageLength = 10, scrollX = TRUE, autoWidth = TRUE), rownames = FALSE) })
   # output$var_summary <- DT::renderDT({ shiny::req(specs()); DT::datatable(safe_dt_df(specs()$var_summary), options = list(pageLength = 10, scrollX = TRUE, autoWidth = TRUE), rownames = FALSE) })
   output$spec_title <- shiny::renderText({ paste("Specifications:", or_else(input$selected_dataset, "")) })
@@ -253,7 +327,70 @@ server <- function(input, output, session) {
     ggplot2::ggplot(plot_dat, ggplot2::aes(x = value)) + ggplot2::geom_histogram(bins = 30, na.rm = TRUE) + ggplot2::labs(x = input$numeric_var, y = "Count", title = paste("Distribution of", input$numeric_var)) + ggplot2::theme_minimal(base_size = 10)
   })
 
-  output$cat_var_ui <- shiny::renderUI({ shiny::req(selected_df()); df <- selected_df(); cats <- names(df)[!vapply(df, is.numeric, logical(1))]; if (length(cats) == 0) return(shiny::tags$p("No categorical/character variables available.")); shiny::selectInput("cat_var", "Categorical variable", choices = cats) })
+  # output$cat_var_ui <- shiny::renderUI({ shiny::req(selected_df()); df <- selected_df(); cats <- names(df)[!vapply(df, is.numeric, logical(1))]; if (length(cats) == 0) return(shiny::tags$p("No categorical/character variables available.")); shiny::selectInput("cat_var", "Categorical variable", choices = cats) })
+  # output$cat_var_ui <- shiny::renderUI({
+  #   
+  #   shiny::req(selected_df())
+  #   
+  #   df <- selected_df()
+  #   
+  #   idx_vars <- toupper(get_index_vars())
+  #   
+  #   cats <- names(df)[
+  #     vapply(names(df), function(v) {
+  #       
+  #       x <- df[[v]]
+  #       
+  #       # Exclude index variables
+  #       if (toupper(v) %in% idx_vars)
+  #         return(FALSE)
+  #       
+  #       # Exclude dates
+  #       if (inherits(x, "Date") ||
+  #           inherits(x, "POSIXct") ||
+  #           inherits(x, "POSIXt"))
+  #         return(FALSE)
+  #       
+  #       # Apply threshold
+  #       dplyr::n_distinct(x, na.rm = TRUE) <= input$cat_threshold
+  #       
+  #     }, logical(1))
+  #   ]
+  #   
+  #   if (length(cats) == 0)
+  #     return(shiny::tags$p("No categorical variables meet the threshold."))
+  #   
+  #   shiny::selectInput(
+  #     "cat_var",
+  #     "Categorical variable",
+  #     choices = cats
+  #   )
+  #   
+  # })
+  
+  output$cat_var_ui <- shiny::renderUI({
+    
+    shiny::req(variable_inventory())
+    
+    cats <- variable_inventory() |>
+      dplyr::filter(category == "Low Cardinality") |>
+      dplyr::pull(variable)
+    
+    if (length(cats) == 0)
+      return(
+        shiny::tags$p(
+          "No low-cardinality variables available."
+        )
+      )
+    
+    shiny::selectInput(
+      "cat_var",
+      "Categorical variable",
+      choices = cats
+    )
+    
+  })
+  
   cat_freq <- shiny::reactive({ shiny::req(selected_df(), input$cat_var); df <- selected_df(); shiny::validate(shiny::need(input$cat_var %in% names(df), "Select categorical variable.")); tibble::tibble(value = display_value(df[[input$cat_var]])) |> dplyr::mutate(value = clean_excel_text(as.character(value))) |> dplyr::count(value, name = "n") |> dplyr::mutate(percent = 100 * n / sum(n)) |> dplyr::arrange(dplyr::desc(n)) })
 
   output$cat_plot <- shiny::renderPlot({
@@ -285,6 +422,42 @@ server <- function(input, output, session) {
       scrollX = TRUE,
       filter = "top"
     )
+  })
+  
+  classification_summary <- shiny::reactive({
+    
+    shiny::req(variable_inventory())
+    
+    variable_inventory() |>
+      dplyr::count(
+        category,
+        name = "Variables"
+      )
+    
+  })
+  
+  output$classification_summary <- DT::renderDT({
+
+    shiny::req(classification_summary())
+
+    make_dt(
+      classification_summary(),
+      pageLength = 10,
+      scrollX = FALSE
+    )
+
+  })
+  
+  output$variable_classification <- DT::renderDT({
+
+    shiny::req(variable_inventory())
+
+    make_dt(
+      variable_inventory(),
+      pageLength = 20,
+      scrollX = TRUE
+    )
+
   })
   
   output$download_specs <- shiny::downloadHandler(

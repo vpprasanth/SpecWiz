@@ -2,16 +2,19 @@
 # if (!requireNamespace("fs", quietly = TRUE)) install.packages("fs")
 
 # Print the folder tree
-fs::dir_tree("C:/Prasanth/myPrograms/R Programs/2026/SpecWiz")
+fs::dir_tree(getwd())
 
-# Development
-setwd("C:/Prasanth/myPrograms/R Programs/2026/SpecWiz")
+# Delete the NAMESPACE file in the current working directory
+if (file.exists("NAMESPACE")) {
+  file.remove("NAMESPACE")
+  cat("NAMESPACE file successfully removed.\n")
+} else {
+  cat("NAMESPACE file not found.\n")
+}
+
+# Development & generate documentation
+# setwd("C:/Prasanth/myPrograms/R Programs/2026/SpecWiz")
 devtools::load_all()
-
-# Test
-data_review()
-
-# Generate documentation
 devtools::document()
 
 # Install package locally
@@ -22,6 +25,7 @@ devtools::install(
 
 # Optional package check
 devtools::check()
+
 
 # Fresh-session test: Restart R:
 library(SpecWiz)
@@ -34,7 +38,7 @@ devtools::build()
 
 # Optionally test in a clean session:
 install.packages(
-  "DataSpecsReviewer_1.0.0.tar.gz",
+  "SpecWiz_1.0.0.tar.gz",
   repos = NULL,
   type = "source"
 )
@@ -72,6 +76,24 @@ for (f in rfiles) {
   txt <- readLines(f, warn = FALSE)
 
   if (any(grepl("readxlsb", txt, fixed = TRUE))) {
+    cat("FOUND IN:", f, "\n")
+  }
+}
+
+#---------------------------------------------------------------------
+# Find all files recursively across all subfolders
+all_files <- list.files(path = ".", recursive = TRUE, full.names = TRUE)
+
+# Loop through every file to search for the keyword
+for (f in all_files) {
+  # Skip directories if they accidentally get listed
+  if (dir.exists(f)) next
+  
+  # Read file safely
+  txt <- readLines(f, warn = FALSE)
+
+  # Check for the specific keyword
+  if (any(grepl("DataSpecsReviewer", txt, fixed = TRUE))) {
     cat("FOUND IN:", f, "\n")
   }
 }
