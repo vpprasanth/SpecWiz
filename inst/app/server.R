@@ -461,7 +461,7 @@ server <- function(input, output, session) {
   })
   
   output$download_specs <- shiny::downloadHandler(
-    filename = function() paste0("data_specs_reviewer_", format(Sys.Date(), "%Y%m%d"), ".xlsx"),
+    filename = function() paste0("spec_wiz_", format(Sys.Date(), "%Y%m%d"), ".xlsx"),
     content = function(file) {
       shiny::req(specs())
       shiny::withProgress(message = "Preparing Excel specification workbook", value = 0, {
