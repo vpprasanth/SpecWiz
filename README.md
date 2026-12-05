@@ -150,4 +150,4 @@ Email: prasanth.stat@gmail.com
 
 ## License
 
-MIT © VP Prasanth. See [LICENSE.md](LICENSE.md) for the full text.
+MIT © VP Prasanth. See [LICENSE.md](https://github.com/vpprasanth/SpecWiz/blob/main/LICENSE.md) for the full text.
