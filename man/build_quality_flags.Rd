@@ -22,7 +22,9 @@ subject or index variables.}
 \item{high_cardinality_cutoff}{Cardinality threshold.}
 }
 \value{
-Data frame containing quality review findings.
+A tibble with one row per finding and columns \code{dataset},
+\code{variable}, \code{check_type}, \code{severity} (\code{"High"}, \code{"Medium"} or \code{"Low"}),
+\code{issue} and \code{detail}. It has zero rows when nothing is flagged.
 }
 \description{
 Performs automated quality review checks across uploaded datasets.
@@ -37,4 +39,13 @@ Checks include:
 \item Numeric outlier review
 \item Date review
 }
+}
+\examples{
+dm <- data.frame(
+  USUBJID = c("01", "02", "02", "04"),
+  AGE = c(35, NA, NA, 9999),
+  COUNTRY = c("IND", "IND", "IND", "IND")
+)
+build_quality_flags(list(DM = dm), index_vars = "USUBJID")
+
 }

@@ -4,7 +4,7 @@
 \alias{dsr}
 \alias{DSR}
 \alias{spec_wiz}
-\title{Launch SpecWiz}
+\title{Shortcuts to Launch the Data Review Application}
 \usage{
 dsr(...)
 
@@ -13,8 +13,18 @@ DSR(...)
 spec_wiz(...)
 }
 \arguments{
-\item{...}{Arguments passed to \code{data_review()}.}
+\item{...}{Further arguments passed to \code{\link[=data_review]{data_review()}}.}
+}
+\value{
+No return value, called for the side effect of running the
+'shiny' application.
 }
 \description{
-Shortcut for launching the SpecWiz application.
+Aliases for \code{\link[=data_review]{data_review()}}.
+}
+\examples{
+if (interactive()) {
+  spec_wiz()
+}
+
 }

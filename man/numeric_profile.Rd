@@ -10,7 +10,10 @@ numeric_profile(df)
 \item{df}{Input data frame.}
 }
 \value{
-Data frame containing numeric review statistics.
+A tibble with one row per numeric variable and columns
+\code{variable}, \code{n}, \code{n_missing}, \code{mean}, \code{sd}, \code{median}, \code{q1}, \code{q3},
+\code{min}, \code{max} and \code{outlier_n} (values outside 1.5 times the
+interquartile range). An empty tibble if there are no numeric columns.
 }
 \description{
 Calculates descriptive statistics for all numeric variables.
@@ -28,4 +31,8 @@ Includes:
 \item Maximum
 \item Potential outlier counts
 }
+}
+\examples{
+numeric_profile(data.frame(AGE = c(35, NA, 42, 39, 95), SEX = c("M", "F", "F", "M", "F")))
+
 }

@@ -2,10 +2,26 @@
 % Please edit documentation in R/run_app.R
 \name{data_review}
 \alias{data_review}
-\title{Launch SpecWiz}
+\title{Launch the Data Review Application}
 \usage{
-data_review()
+data_review(...)
+}
+\arguments{
+\item{...}{Further arguments passed to \code{\link[shiny:runApp]{shiny::runApp()}}, such as
+\code{port} or \code{launch.browser}.}
+}
+\value{
+No return value, called for the side effect of running the
+'shiny' application.
 }
 \description{
-Starts the interactive Shiny application.
+Starts the interactive 'shiny' application for dataset specification
+and data quality review. The upload size limit is raised to 1 GB while
+the application runs and restored when it stops.
+}
+\examples{
+if (interactive()) {
+  data_review()
+}
+
 }

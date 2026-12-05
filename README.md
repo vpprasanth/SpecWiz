@@ -1,7 +1,5 @@
 # SpecWiz
 
-<img src="man/figures/logo.png" align="right" height="180"/>
-
 <!-- badges: start -->
 ![Lifecycle](https://img.shields.io/badge/lifecycle-experimental-orange.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
@@ -73,9 +71,9 @@ SpecWiz supports a variety of commonly used data sources:
 - XLS
 - XLSX
 - XLSM
-- XLSB
+- XLSB is not supported: save the workbook as XLSX first
 - CSV
-- Delimited text files (comma, semicolon, and tab separated)
+- Delimited text files (`.txt`, `.tsv`; comma, semicolon, and tab separated)
 
 The package automatically detects common delimiter formats when importing text files.
 
@@ -140,7 +138,7 @@ The concepts behind portions of the dataset review workflow were inspired by the
 
 ### Author
 
-**Prasanth V.P.**
+**VP Prasanth**
 
 Associate Director – Biostatistics
 
@@ -152,10 +150,4 @@ Email: prasanth.stat@gmail.com
 
 ## License
 
-This project is licensed under the MIT License.
-
-The suite validates the ingestion matrix against active file mocks, executing boundary checks for error protection without cluttering your workspace environments.
-
-## License
-
-This package is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT © VP Prasanth. See [LICENSE.md](LICENSE.md) for the full text.

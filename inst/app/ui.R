@@ -80,7 +80,7 @@ ui <- bslib::page_navbar(
         margin-bottom: 8px;
       }
     ")),
-    shiny::fileInput("files", "Upload SAS7BDAT or Excel files", multiple = TRUE, accept = c(".sas7bdat", ".xls", ".xlsx", ".xlsm", ".xlsb", ".csv")),
+    shiny::fileInput("files", "Upload SAS7BDAT, Excel or text files", multiple = TRUE, accept = c(".sas7bdat", ".xls", ".xlsx", ".xlsm", ".csv", ".txt", ".tsv")),
     shiny::checkboxInput("all_sheets", "Read all Excel sheets", TRUE),
     shiny::uiOutput("dataset_picker"),
     shiny::numericInput("cat_threshold", "Low-cardinality threshold", value = 10, min = 0, step = 1),

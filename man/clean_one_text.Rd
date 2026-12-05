@@ -10,9 +10,13 @@ clean_one_text(s)
 \item{s}{Character value.}
 }
 \value{
-Cleaned character string.
+Cleaned character string, or \code{NA} if \code{s} is missing.
 }
 \description{
 Removes unsupported control characters and truncates text
 exceeding Excel cell limits.
+}
+\examples{
+clean_one_text(paste0("Text with a control character", intToUtf8(1)))
+
 }

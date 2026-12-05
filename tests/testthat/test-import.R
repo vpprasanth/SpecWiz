@@ -44,11 +44,11 @@ test_that("read_one_file successfully imports Excel sheets", {
 })
 
 test_that("read_one_file throws a clean error on completely unsupported formats", {
-  tmp_txt <- tempfile(fileext = ".txt")
+  tmp_txt <- tempfile(fileext = ".xyz")
   writeLines("random data line", tmp_txt)
   
   expect_error(
-    read_one_file(path = tmp_txt, original_name = "invalid.txt"),
+    read_one_file(path = tmp_txt, original_name = "invalid.xyz"),
     "Unsupported file type"
   )
   
@@ -81,4 +81,16 @@ test_that("read_one_file successfully imports SAS7BDAT files", {
   )
   
   unlink(tmp_sas)
+})
+
+test_that("read_one_file detects the delimiter in .txt files", {
+  tmp_txt <- tempfile(fileext = ".txt")
+  writeLines(c("ID\tVALUE", "1\tA", "2\tB"), tmp_txt)
+
+  res <- read_one_file(path = tmp_txt, original_name = "tabbed.txt")
+  expect_named(res, "tabbed")
+  expect_equal(names(res[[1]]), c("ID", "VALUE"))
+  expect_equal(nrow(res[[1]]), 2)
+
+  unlink(tmp_txt)
 })

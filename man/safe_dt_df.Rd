@@ -19,3 +19,7 @@ Converts data frames into DT-friendly tibbles while handling
 dates, factors, labelled variables, list columns, and
 character encoding issues.
 }
+\examples{
+safe_dt_df(data.frame(ID = 1:3, VISIT = as.Date("2026-01-01") + 0:2), max_rows = 2)
+
+}

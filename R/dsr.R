@@ -1,8 +1,16 @@
-#' Launch SpecWiz
+#' Shortcuts to Launch the Data Review Application
 #'
-#' Shortcut for launching the SpecWiz application.
+#' Aliases for [data_review()].
 #'
-#' @param ... Arguments passed to `data_review()`.
+#' @param ... Further arguments passed to [data_review()].
+#'
+#' @return No return value, called for the side effect of running the
+#'   'shiny' application.
+#'
+#' @examples
+#' if (interactive()) {
+#'   spec_wiz()
+#' }
 #'
 #' @export
 dsr <- function(...) {

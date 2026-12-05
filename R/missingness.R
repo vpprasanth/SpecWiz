@@ -14,7 +14,6 @@
 #' }
 #'
 #' @examples
-#' \dontrun{
 #' dm <- data.frame(
 #'   USUBJID = c("01", "02", "03"),
 #'   AGE = c(35, NA, 42),
@@ -22,7 +21,6 @@
 #' )
 #'
 #' missing_profile(dm)
-#' }
 #'
 #' @export
 missing_profile <- function(df) {

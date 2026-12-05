@@ -17,7 +17,13 @@
 #'
 #' @param df Input data frame.
 #'
-#' @return Data frame containing numeric review statistics.
+#' @return A tibble with one row per numeric variable and columns
+#'   `variable`, `n`, `n_missing`, `mean`, `sd`, `median`, `q1`, `q3`,
+#'   `min`, `max` and `outlier_n` (values outside 1.5 times the
+#'   interquartile range). An empty tibble if there are no numeric columns.
+#'
+#' @examples
+#' numeric_profile(data.frame(AGE = c(35, NA, 42, 39, 95), SEX = c("M", "F", "F", "M", "F")))
 #'
 #' @export
 numeric_profile <- function(df) {

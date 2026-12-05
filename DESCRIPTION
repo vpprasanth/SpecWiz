@@ -3,13 +3,13 @@ Type: Package
 Title: Dataset Specification and Data Quality Review Toolkit
 Version: 1.0.0
 Authors@R:
-    person(
-      given = "Prasanth",
-      family = "V.P",
-      email = "prasanth.stat@gmail.com",
-      role = c("aut", "cre")
-    )
-Description: Provides tools for generating dataset specification workbooks and performing data quality reviews for SAS, Excel, XLSB, and CSV datasets.
+    person("VP", "Prasanth", email = "prasanth.stat@gmail.com",
+           role = c("aut", "cre", "cph"))
+Description: Generates dataset specification workbooks and performs data
+    quality reviews for 'SAS', 'Excel' and delimited text datasets. Profiles
+    variable metadata, missingness, cardinality, duplicate identifiers,
+    sentinel values and numeric outliers, and exports formatted review
+    workbooks. Includes a 'shiny' application for interactive review.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends:
@@ -28,7 +28,10 @@ Imports:
     openxlsx,
     ggplot2,
     rlang,
-    readr
+    readr,
+    stats,
+    tools,
+    utils
 Suggests:
     testthat (>= 3.0.0),
     knitr,
@@ -40,4 +43,3 @@ Roxygen: list(markdown = TRUE)
 RoxygenNote: 8.0.0
 Config/roxygen2/version: 8.0.0
 VignetteBuilder: knitr
-

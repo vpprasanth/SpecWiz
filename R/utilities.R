@@ -49,7 +49,10 @@ make_unique_sheet <- function(wb, proposed_name) {
 #'
 #' @param s Character value.
 #'
-#' @return Cleaned character string.
+#' @return Cleaned character string, or `NA` if `s` is missing.
+#'
+#' @examples
+#' clean_one_text(paste0("Text with a control character", intToUtf8(1)))
 #'
 #' @export
 clean_one_text <- function(s) {
@@ -77,7 +80,11 @@ clean_one_text <- function(s) {
 #'
 #' @param x Vector.
 #'
-#' @return Cleaned vector.
+#' @return The input vector, with character and factor values cleaned
+#'   and returned as character.
+#'
+#' @examples
+#' clean_excel_text(factor(c(paste0("a", intToUtf8(1)), "b")))
 #'
 #' @export
 clean_excel_text <- function(x) {
@@ -95,7 +102,10 @@ clean_excel_text <- function(x) {
 #'
 #' @param dat Data frame.
 #'
-#' @return Cleaned data frame.
+#' @return The data frame with every text column cleaned.
+#'
+#' @examples
+#' clean_excel_df(data.frame(ID = 1:2, NOTE = c("ok", paste0("bad", intToUtf8(1)))))
 #'
 #' @export
 clean_excel_df <- function(dat) {
@@ -113,6 +123,9 @@ clean_excel_df <- function(dat) {
 #' @param max_rows Optional maximum number of rows.
 #'
 #' @return Tibble suitable for DT rendering.
+#'
+#' @examples
+#' safe_dt_df(data.frame(ID = 1:3, VISIT = as.Date("2026-01-01") + 0:2), max_rows = 2)
 #'
 #' @export
 safe_dt_df <- function(dat, max_rows = NULL) {

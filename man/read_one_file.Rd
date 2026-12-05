@@ -9,15 +9,28 @@ read_one_file(path, original_name, read_all_sheets = TRUE)
 \arguments{
 \item{path}{File path.}
 
-\item{original_name}{Original file name.}
+\item{original_name}{Original file name. Its extension decides how the
+file is read and its base name is used to name the result.}
 
 \item{read_all_sheets}{Logical.
 If TRUE, all worksheets in an Excel workbook are imported.
 If FALSE, only the first worksheet is imported.}
 }
 \value{
-Named list of datasets.
+A named list of tibbles, one per dataset or worksheet.
+Worksheets are named \verb{<file>__<sheet>}.
 }
 \description{
-Imports SAS, Excel, XLSB, and CSV files.
+Imports a 'SAS' (\code{.sas7bdat}), 'Excel' (\code{.xls}, \code{.xlsx}, \code{.xlsm})
+or delimited text (\code{.csv}, \code{.txt}, \code{.tsv}) file. For text files the
+delimiter (comma, semicolon or tab) is detected from the first line.
+Binary \code{.xlsb} workbooks are not supported; save them as \code{.xlsx} first.
+}
+\examples{
+tmp <- tempfile(fileext = ".csv")
+utils::write.csv(data.frame(ID = 1:3, AGE = c(34, 51, 47)), tmp,
+                 row.names = FALSE)
+read_one_file(tmp, original_name = "demo.csv")
+unlink(tmp)
+
 }

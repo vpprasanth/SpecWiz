@@ -16,3 +16,7 @@ represented as "Missing".
 \description{
 Converts missing values to a printable string.
 }
+\examples{
+display_value(c("M", NA, "F"))
+
+}

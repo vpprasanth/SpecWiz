@@ -11,10 +11,16 @@ quality_flag_summary(flags)
 \code{build_quality_flags()}.}
 }
 \value{
-Data frame summarizing issue counts by
-severity and check type.
+A tibble with columns \code{severity}, \code{check_type} and
+\code{issue_count}, ordered from High to Low severity.
 }
 \description{
 Produces a summary of quality review findings grouped
 by severity and review category.
+}
+\examples{
+dm <- data.frame(USUBJID = c("01", "02", "02"), AGE = c(35, NA, NA))
+flags <- build_quality_flags(list(DM = dm), index_vars = "USUBJID")
+quality_flag_summary(flags)
+
 }

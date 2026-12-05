@@ -10,8 +10,13 @@ clean_excel_text(x)
 \item{x}{Vector.}
 }
 \value{
-Cleaned vector.
+The input vector, with character and factor values cleaned
+and returned as character.
 }
 \description{
 Applies Excel-safe text cleaning to a vector.
+}
+\examples{
+clean_excel_text(factor(c(paste0("a", intToUtf8(1)), "b")))
+
 }

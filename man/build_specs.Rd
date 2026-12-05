@@ -32,10 +32,19 @@ A list containing:
 }
 }
 \description{
-Generates dataset-level and variable-level metadata used by SpecWiz.
+Generates dataset-level and variable-level metadata for a set of
+datasets.
 }
 \details{
 Extracts information such as variable names, labels,
 lengths, formats, missingness statistics, cardinality,
 and representative values.
+}
+\examples{
+dm <- data.frame(USUBJID = c("01", "02", "03"), AGE = c(35, NA, 42))
+ae <- data.frame(USUBJID = c("01", "01", "03"), AETERM = c("Rash", "Fever", NA))
+specs <- build_specs(list(DM = dm, AE = ae), index_vars = "USUBJID")
+specs$lib_summary
+head(specs$specs_condensed)
+
 }

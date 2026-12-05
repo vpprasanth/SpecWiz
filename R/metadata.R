@@ -43,6 +43,9 @@ var_length <- function(x) {
 #' @return Character vector where missing values are
 #' represented as "Missing".
 #'
+#' @examples
+#' display_value(c("M", NA, "F"))
+#'
 #' @export
 display_value <- function(x) ifelse(is.na(x), "Missing", as.character(x))
 
@@ -73,7 +76,8 @@ Range: ", signif(min(vals), 6), " - ", signif(max(vals), 6)))
 
 #' Build Dataset Specifications
 #'
-#' Generates dataset-level and variable-level metadata used by SpecWiz.
+#' Generates dataset-level and variable-level metadata for a set of
+#' datasets.
 #'
 #' Extracts information such as variable names, labels,
 #' lengths, formats, missingness statistics, cardinality,
@@ -93,6 +97,13 @@ Range: ", signif(min(vals), 6), " - ", signif(max(vals), 6)))
 #'   \item{specs_long}{Long-format specification table.}
 #'   \item{specs_condensed}{Variable-level metadata table.}
 #' }
+#'
+#' @examples
+#' dm <- data.frame(USUBJID = c("01", "02", "03"), AGE = c(35, NA, 42))
+#' ae <- data.frame(USUBJID = c("01", "01", "03"), AETERM = c("Rash", "Fever", NA))
+#' specs <- build_specs(list(DM = dm, AE = ae), index_vars = "USUBJID")
+#' specs$lib_summary
+#' head(specs$specs_condensed)
 #'
 #' @export
 build_specs <- function(datasets, cat_threshold = 10, index_vars = character(), order = "varnum") {

@@ -23,7 +23,6 @@ A data frame containing:
 Calculates missing-value statistics for every variable in a dataset.
 }
 \examples{
-\dontrun{
 dm <- data.frame(
   USUBJID = c("01", "02", "03"),
   AGE = c(35, NA, 42),
@@ -31,6 +30,5 @@ dm <- data.frame(
 )
 
 missing_profile(dm)
-}
 
 }

@@ -1,13 +1,73 @@
 ---
 title: "Getting Started with SpecWiz"
-output: html_document
+output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Getting Started with SpecWiz}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r eval=FALSE}
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+SpecWiz profiles one or more datasets, flags likely data quality issues and
+writes a formatted specification workbook. Everything the interactive
+application does is also available from R code, as shown below.
+
+## Example data
+
+```{r}
 library(SpecWiz)
+
+dm <- data.frame(
+  USUBJID = c("01", "02", "03", "03", "05"),
+  AGE     = c(35, NA, 42, 42, 9999),
+  SEX     = c("M", "F", NA, NA, "F"),
+  COUNTRY = rep("IND", 5)
+)
+ae <- data.frame(
+  USUBJID = c("01", "01", "03"),
+  AETERM  = c("Rash", "Fever", NA),
+  AESTDTC = c("2026-01-04", "9999-09-09", "2026-02-11")
+)
+datasets <- list(DM = dm, AE = ae)
+```
+
+## Metadata and specifications
+
+```{r}
+specs <- build_specs(datasets, index_vars = "USUBJID")
+specs$lib_summary
+specs$specs_condensed[, c("dataset", "var_name", "type", "missing_pct")]
+```
+
+## Data quality review
+
+```{r}
+flags <- build_quality_flags(datasets, index_vars = "USUBJID")
+flags[, c("dataset", "variable", "severity", "issue")]
+quality_flag_summary(flags)
+missing_profile(dm)
+numeric_profile(dm)
+```
+
+## Exporting the workbook
+
+The workbook is written only to the path you give. Here it goes to a
+temporary file.
+
+```{r}
+out <- tempfile(fileext = ".xlsx")
+write_specs_workbook(specs, out, lib_name = "DEMO", quality_flags = flags)
+file.exists(out)
+unlink(out)
+```
+
+## Interactive application
+
+To review files interactively, start the application:
+
+```{r, eval = FALSE}
 data_review()
 ```

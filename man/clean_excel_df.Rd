@@ -10,8 +10,12 @@ clean_excel_df(dat)
 \item{dat}{Data frame.}
 }
 \value{
-Cleaned data frame.
+The data frame with every text column cleaned.
 }
 \description{
 Applies Excel-safe text cleaning across all columns.
+}
+\examples{
+clean_excel_df(data.frame(ID = 1:2, NOTE = c("ok", paste0("bad", intToUtf8(1)))))
+
 }
